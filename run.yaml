@@ -1,0 +1,18 @@
+apiVersion: tekton.dev/v1beta1
+kind: PipelineRun
+metadata:
+  name: tax-calculator-pipeline-run
+spec:
+  pipelineRef:
+    name: tax-calculator-pipeline
+  params:
+    - name: git-url
+      value: https://github.com/sukhiumesh11/intermediate_webdev_finalproject.git
+    - name: git-revision
+      value: main
+    - name: image-name
+      value: us.icr.io/<your_namespace>/tax-calculator:latest
+  workspaces:
+    - name: source
+      persistentVolumeClaim:
+        claimName: tax-calculator-pvc
